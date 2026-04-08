@@ -1,0 +1,148 @@
+.calendar-grid {
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
+}
+
+.calendar-header {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 0.5rem;
+}
+
+.month-display-header {
+   font-family: var(--font-heading);
+   font-size: 1.25rem;
+   font-weight: 600;
+   color: var(--text-primary);
+}
+
+.nav-btn {
+   background: transparent;
+   border: none;
+   cursor: pointer;
+   color: var(--text-secondary);
+   padding: 0.5rem;
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+   background: var(--primary-light);
+   color: var(--primary);
+}
+
+.week-days {
+   display: grid;
+   grid-template-columns: repeat(7, 1fr);
+   text-align: center;
+   font-size: 0.75rem;
+   font-weight: 700;
+   color: var(--text-secondary);
+   margin-bottom: 0.5rem;
+}
+
+.day-name.weekend {
+   color: var(--primary);
+}
+
+.days-grid {
+   display: grid;
+   grid-template-columns: repeat(7, 1fr);
+   gap: 4px;
+}
+
+.day-cell {
+   position: relative;
+   aspect-ratio: 1;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+   font-size: 0.9rem;
+   font-weight: 500;
+   transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+   border-radius: var(--radius-sm);
+}
+
+.day-cell.disabled {
+   color: var(--border-color);
+   pointer-events: none;
+}
+
+.day-cell:hover:not(.disabled) {
+   background: var(--primary-light);
+   transform: scale(1.1);
+   z-index: 2;
+}
+
+.day-cell.today {
+   color: var(--primary);
+   font-weight: 700;
+}
+
+.day-cell.today::after {
+   content: '';
+   position: absolute;
+   bottom: 10%;
+   width: 4px;
+   height: 4px;
+   border-radius: 50%;
+   background-color: var(--primary);
+}
+
+/* Selection States */
+.day-cell.selected {
+   background: var(--primary);
+   color: white;
+   transform: scale(1.05);
+   z-index: 5;
+   box-shadow: var(--shadow-sm);
+}
+
+.day-cell.selected:hover {
+   background: var(--primary-hover);
+}
+
+/* Connect the start and end visual for ranges */
+.day-cell.selected.start::before,
+.day-cell.selected.end::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   width: 50%;
+   background: var(--selection-bg);
+   z-index: -1;
+}
+
+.day-cell.selected.start::before {
+   right: -2px;
+   /* Pull into gap */
+}
+
+.day-cell.selected.end::before {
+   left: -2px;
+   /* Pull into gap */
+}
+
+/* If start is also end, hide the connecting pseudo element */
+.day-cell.selected.start.end::before {
+   display: none;
+}
+
+.day-cell.between {
+   background: var(--selection-bg);
+   color: var(--selection-text);
+   border-radius: 0;
+}
+
+/* Overwrite hover for between */
+.day-cell.between:hover {
+   background: var(--primary-light);
+   border-radius: var(--radius-sm);
+}

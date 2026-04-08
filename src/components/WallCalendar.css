@@ -1,0 +1,38 @@
+.wall-calendar {
+   width: 100%;
+   max-width: 1000px;
+   border-radius: var(--radius-lg);
+   box-shadow: var(--shadow-lg), var(--shadow-glass);
+   overflow: hidden;
+   background-color: var(--surface-color);
+   transition: transform 0.3s ease;
+}
+
+.wall-calendar:hover {
+   transform: translateY(-4px);
+}
+
+.calendar-layout {
+   display: flex;
+   flex-direction: column;
+}
+
+.calendar-left {
+   flex: 1;
+   position: relative;
+   min-height: 250px;
+}
+
+.calendar-right {
+   flex: 1.2;
+   padding: 2rem;
+   display: flex;
+   flex-direction: column;
+   gap: 2rem;
+}
+
+@media (min-width: 768px) {
+   .calendar-layout {
+      flex-direction: row;
+   }
+}

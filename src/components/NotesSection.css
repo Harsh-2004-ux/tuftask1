@@ -1,0 +1,73 @@
+.notes-section {
+   display: flex;
+   flex-direction: column;
+   flex-grow: 1;
+}
+
+.notes-header {
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-end;
+   margin-bottom: 1rem;
+}
+
+.notes-title {
+   font-family: var(--font-heading);
+   font-size: 1.5rem;
+   font-weight: 700;
+   color: var(--text-primary);
+}
+
+.notes-subtitle {
+   font-size: 0.8rem;
+   color: var(--text-secondary);
+   font-weight: 500;
+   padding: 0.2rem 0.6rem;
+   background: var(--bg-color);
+   border-radius: var(--radius-sm);
+}
+
+.notebook-paper {
+   position: relative;
+   flex-grow: 1;
+   min-height: 180px;
+   background-color: transparent;
+}
+
+.notes-textarea {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: transparent;
+   border: none;
+   resize: none;
+   font-family: 'Inter', sans-serif;
+   font-size: 1rem;
+   line-height: 25px;
+   /* Must match the line height of .line */
+   padding: 0 0.5rem;
+   color: var(--text-primary);
+   z-index: 2;
+   outline: none;
+}
+
+.lines {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   z-index: 1;
+   pointer-events: none;
+   display: flex;
+   flex-direction: column;
+}
+
+.line {
+   height: 25px;
+   /* Matches line-height */
+   border-bottom: 1px solid var(--border-color);
+   width: 100%;
+}
